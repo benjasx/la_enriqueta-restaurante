@@ -66,12 +66,12 @@ describe("Cart UI", () => {
     await user.click(open);
 
     const dialog = screen.getByRole("dialog", { name: /tu pedido/i });
-    expect(dialog).toHaveTextContent("$2,759");
+    expect(dialog).toHaveTextContent("$2,799");
 
     await user.click(
       screen.getByRole("button", { name: /agregar uno de pozole mediano/i }),
     );
-    expect(dialog).toHaveTextContent("$2,889");
+    expect(dialog).toHaveTextContent("$2,929");
 
     await user.click(screen.getAllByRole("button", { name: /^quitar$/i })[0]);
     expect(dialog).not.toHaveTextContent("Pozole");
@@ -113,7 +113,8 @@ describe("Cart UI", () => {
     const text = decodeURIComponent(href.split("?text=")[1]);
     expect(text).toContain("- 2 × Pozole – Mediano – $260 MXN");
     expect(text).toContain("- 1 × Whisky – Black Label – Botella – $2,499 MXN");
-    expect(text).toContain("Total: $2,759 MXN");
+    expect(text).toContain("Envío (Tepic y Xalisco): $40 MXN");
+    expect(text).toContain("Total: $2,799 MXN");
     expect(text).toContain("Nota: sin cebolla");
     expect(text).toContain("Cliente: Ana Pérez López");
     expect(text).toContain("Teléfono: 311 123 4567");

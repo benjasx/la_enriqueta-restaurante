@@ -2,6 +2,8 @@ import { cartTotal, resolveLine, type CartState } from "@/cart/cartReducer";
 import { formatPhone, parseMapsLocation } from "@/cart/customer";
 import { money } from "@/data/menu";
 
+export const DELIVERY_FEE = 40;
+
 const sizeLabel = { copeo: "Copeo", botella: "Botella" } as const;
 
 export const cartMessage = (
@@ -25,8 +27,16 @@ export const cartMessage = (
       : "¡Hola La Enriqueta! Quiero hacer este pedido:",
     ...rows,
     "",
-    `Total: ${money(cartTotal(lines))} MXN`,
   ];
+  const fee =
+    table === null && customer.mode === "domicilio" ? DELIVERY_FEE : 0;
+  if (fee) {
+    out.push(
+      `Subtotal: ${money(cartTotal(lines))} MXN`,
+      `Envío (Tepic y Xalisco): ${money(fee)} MXN`,
+    );
+  }
+  out.push(`Total: ${money(cartTotal(lines) + fee)} MXN`);
   const trimmed = note.trim();
   if (trimmed) out.push(`Nota: ${trimmed}`);
 

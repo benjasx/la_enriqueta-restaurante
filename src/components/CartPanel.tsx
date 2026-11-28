@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { cartMessage } from "@/cart/cartMessage";
+import { cartMessage, DELIVERY_FEE } from "@/cart/cartMessage";
 import {
   cartTotal,
   hasAlcohol,
@@ -44,6 +44,8 @@ export const CartPanel = ({ onClose }: { onClose: () => void }) => {
   }, [onClose]);
 
   const empty = state.lines.length === 0;
+  const fee =
+    table === null && state.customer.mode === "domicilio" ? DELIVERY_FEE : 0;
   const check = validateCustomer(state.customer, table);
 
   const lineName = (l: CartLine) => {
@@ -209,10 +211,16 @@ export const CartPanel = ({ onClose }: { onClose: () => void }) => {
         </div>
 
         <div className="border-line flex flex-col gap-3 border-t px-6 pt-4 pb-5">
+          {fee > 0 && (
+            <div className="text-body flex items-baseline justify-between text-[13px]">
+              <span>Envío (Tepic y Xalisco)</span>
+              <span className="tabular-nums">{money(fee)}</span>
+            </div>
+          )}
           <div className="flex items-baseline justify-between">
             <span className="text-body text-[15px] font-semibold">Total</span>
             <span className="font-display text-wine text-2xl font-bold tabular-nums">
-              {money(cartTotal(state.lines))}
+              {money(cartTotal(state.lines) + fee)}
             </span>
           </div>
           {empty ? (

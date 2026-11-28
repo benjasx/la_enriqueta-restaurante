@@ -27,7 +27,9 @@ describe("cartMessage", () => {
         "- 1 × Torta Ahogada Estilo Tuxpan – Pollo (1 pieza) – $80 MXN",
         "- 1 × Whisky – Black Label – Botella – $2,499 MXN",
         "",
-        "Total: $2,579 MXN",
+        "Subtotal: $2,579 MXN",
+        "Envío (Tepic y Xalisco): $40 MXN",
+        "Total: $2,619 MXN",
         "Nota: sin cebolla",
       ].join("\n"),
     );
@@ -43,7 +45,9 @@ describe("cartMessage", () => {
         "¡Hola La Enriqueta! Quiero hacer este pedido:",
         "- 2 × Pollo a La Enriqueta – $320 MXN",
         "",
-        "Total: $320 MXN",
+        "Subtotal: $320 MXN",
+        "Envío (Tepic y Xalisco): $40 MXN",
+        "Total: $360 MXN",
       ].join("\n"),
     );
   });
